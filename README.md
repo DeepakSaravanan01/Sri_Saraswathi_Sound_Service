@@ -4,13 +4,13 @@ A responsive, single-page website for Sri Saraswathi Sound Service in Kovilpatti
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder locally. For example, with Python installed:
+Run the included no-dependency Node.js static server:
 
 ```powershell
-python -m http.server 8000
+node serve.js
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://localhost:8000`. To use a different port, pass it as an argument, for example `node serve.js 8080`.
 
 ## Features
 
@@ -23,9 +23,9 @@ Then open `http://localhost:8000`.
 
 ## Content and deployment
 
-Replace the supplied demonstration photographs with approved event photographs, keeping the filenames or updating their references in `index.html` and `script.js`. The gallery currently contains three supplied images and does not claim they are business event photographs.
+Replace the three supplied demonstration image files with approved event photographs, keeping the filenames or updating their references in `index.html` and `script.js`. The gallery reuses those demonstration images; they are not presented as a verified business portfolio.
 
-Publish the folder on any static hosting service that supports HTTPS. Google Fonts are loaded from Google Fonts; the site otherwise uses local assets. Update metadata and the map search URL if the business's exact public address becomes available.
+The repository includes a GitHub Pages Actions workflow at `.github/workflows/pages.yml`. It is manual only: publishing requires a deliberate run from the repository's Actions tab. Google Fonts are loaded from Google Fonts; the site otherwise uses local assets. Update metadata and the map search URL if the business's exact public address becomes available.
 
 ## Backend configuration
 

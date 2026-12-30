@@ -131,6 +131,17 @@
 
   const form = $('#enquiry-form');
   const status = $('.form-status', form);
+  $$('.service-cta, .service-foot a[data-service]').forEach(link => link.addEventListener('click', () => {
+    const selected = link.dataset.service;
+    const eventSelect = $('[name="event"]', form);
+    const matchingOption = [...eventSelect.options].find(option => option.value === selected || option.textContent === selected);
+    if (matchingOption) eventSelect.value = matchingOption.value;
+    else {
+      eventSelect.value = 'Other';
+      const serviceCheck = [...form.querySelectorAll('[name="services"]')].find(input => input.value === selected);
+      if (serviceCheck) serviceCheck.checked = true;
+    }
+  }));
   const emailValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   const phoneValid = value => value.replace(/\D/g, '').length >= 10;
   const setError = (field, message) => {
